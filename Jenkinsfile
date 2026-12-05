@@ -1,11 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'maven'
-        jdk 'jdk17'
-    }
-
     options {
         timestamps()
         buildDiscarder(logRotator(numToKeepStr: '10'))
@@ -31,7 +26,7 @@ pipeline {
                             steps {
                                 dir('car') {
                                     echo 'Compilation et generation du service Car (Maven)...'
-                                    sh 'mvn -B clean install -DskipTests'
+                                    sh './mvnw -B clean install -DskipTests'
                                 }
                             }
                         }
@@ -39,7 +34,7 @@ pipeline {
                             steps {
                                 dir('car') {
                                     withSonarQubeEnv('SonarQube-Car') {
-                                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=car -Dsonar.projectName=car'
+                                        sh './mvnw -B sonar:sonar -Dsonar.projectKey=car -Dsonar.projectName=car'
                                     }
                                 }
                             }
@@ -52,7 +47,7 @@ pipeline {
                             steps {
                                 dir('client') {
                                     echo 'Compilation et generation du service Client (Maven)...'
-                                    sh 'mvn -B clean install -DskipTests'
+                                    sh './mvnw -B clean install -DskipTests'
                                 }
                             }
                         }
@@ -60,7 +55,7 @@ pipeline {
                             steps {
                                 dir('client') {
                                     withSonarQubeEnv('SonarQube-Client') {
-                                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=client -Dsonar.projectName=client'
+                                        sh './mvnw -B sonar:sonar -Dsonar.projectKey=client -Dsonar.projectName=client'
                                     }
                                 }
                             }
