@@ -1,0 +1,35 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<hudson.plugins.sonar.SonarGlobalConfiguration plugin="sonar@2.19.1">
+  <installations>
+    <hudson.plugins.sonar.SonarRunnerInstallation>
+      <name>SonarScanner</name>
+      <properties/>
+    </hudson.plugins.sonar.SonarRunnerInstallation>
+  </installations>
+  <buildWrapperEnabled>true</buildWrapperEnabled>
+  <dataMigrated>true</dataMigrated>
+  <credentialsMigrated>true</credentialsMigrated>
+  <installationsAutoUpdate>false</installationsAutoUpdate>
+  <sonarInstallations>
+    <hudson.plugins.sonar.SonarInstallation>
+      <name>SonarQube-Car</name>
+      <serverUrl>/sonar</serverUrl>
+      <credentialsId>sonar-token</credentialsId>
+      <additionalProperties></additionalProperties>
+      <additionalAnalysisParameters></additionalAnalysisParameters>
+      <triggers/>
+      <skipSqlAutoDetection>false</skipSqlAutoDetection>
+      <mojoVersion></mojoVersion>
+    </hudson.plugins.sonar.SonarInstallation>
+    <hudson.plugins.sonar.SonarInstallation>
+      <name>SonarQube-Client</name>
+      <serverUrl>/sonar</serverUrl>
+      <credentialsId>sonar-token</credentialsId>
+      <additionalProperties></additionalProperties>
+      <additionalAnalysisParameters></additionalAnalysisParameters>
+      <triggers/>
+      <skipSqlAutoDetection>false</skipSqlAutoDetection>
+      <mojoVersion></mojoVersion>
+    </hudson.plugins.sonar.SonarInstallation>
+  </sonarInstallations>
+</hudson.plugins.sonar.SonarGlobalConfiguration>

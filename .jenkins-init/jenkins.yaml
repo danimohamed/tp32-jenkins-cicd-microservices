@@ -1,0 +1,4 @@
+﻿// DNS fiable dans le conteneur Jenkins (Docker resout parfois mal les hotes Maven/Sonar).
+service dns/v2/servers:
+  - 8.8.8.8
+  - 1.1.1.1

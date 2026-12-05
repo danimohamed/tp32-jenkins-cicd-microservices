@@ -6,6 +6,9 @@ services:
       context: ./.jenkins-init
     image: tp32/jenkins:1.0.0
     container_name: tp32-jenkins
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     restart: unless-stopped
     user: root
     ports:

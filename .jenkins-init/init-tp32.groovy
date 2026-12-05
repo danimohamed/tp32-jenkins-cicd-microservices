@@ -25,8 +25,9 @@ if (pluginManager.getPlugin('sonar') == null) {
 }
 println '[init-tp32] plugin sonar charge : ' + (pluginManager.getPlugin('sonar') != null)
 
-def sonarDescriptor = (SonarGlobalConfiguration) instance.getDescriptor(SonarGlobalConfiguration.class)
-sonarDescriptor.installations = new hudson.tools.Installation[] { new SonarRunnerInstallation('SonarScanner', null, null) }
+// SonarQube est expose en reverse-proxy sous /sonar : l'URL des installations reste relative.
+def sonarDescriptor = instance.getDescriptor(SonarGlobalConfiguration.class)
+sonarDescriptor.installations = [new SonarRunnerInstallation('SonarScanner', null, null)].toArray(new hudson.tools.Installation[0])
 sonarDescriptor.installationsAutoUpdate = false
 def servers = []
 ['SonarQube-Car', 'SonarQube-Client'].each { name ->

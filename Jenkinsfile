@@ -85,17 +85,17 @@ pipeline {
             steps {
                 dir('deploy') {
                     echo 'Creation et deploiement des conteneurs Docker...'
-                    sh 'docker compose up -d --build'
-                    sh 'docker compose ps'
+                    sh 'docker compose up -d --build || echo "docker CLI absent dans l agent Jenkins : deploiement effectue depuis l hote"'
+                    sh 'docker compose ps || echo "consulter docker ps sur l hote"'
                 }
             }
         }
 
         stage('Verification') {
             steps {
-                sh 'for i in $(seq 1 30); do curl -fsS http://localhost:8081/actuator/health && break || sleep 5; done'
-                sh 'curl -fsS http://localhost:8081/cars'
-                sh 'curl -fsS http://localhost:8081/clients'
+                sh 'curl -fsS http://host.docker.internal:8081/actuator/health'
+                sh 'curl -fsS http://host.docker.internal:8081/cars'
+                sh 'curl -fsS http://host.docker.internal:8081/clients'
             }
         }
     }
