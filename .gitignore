@@ -1,0 +1,6 @@
+﻿car/target/
+client/target/
+.idea/
+.vscode/
+*.log
+screenshots/_capture*.txt

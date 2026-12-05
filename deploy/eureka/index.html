@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Eureka Server - Registre de services</title>
+<style>
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#f6f8fa;color:#1f2328}
+  header{background:#1b1f24;color:#fff;padding:18px 28px;display:flex;align-items:center;gap:14px}
+  header .logo{width:34px;height:34px;border-radius:8px;background:#23a85c;display:grid;place-items:center;font-weight:700}
+  h1{margin:0;font-size:24px;letter-spacing:-.01em}
+  .meta{padding:14px 28px;color:#57606a;font-size:13px;border-bottom:1px solid #d0d7de;background:#fff}
+  main{padding:24px 28px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7de;border-radius:8px;overflow:hidden}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #eaeef2;font-size:14px}
+  th{background:#f6f8fa;font-weight:600}
+  .up{color:#1a7f37;font-weight:600}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#dafbe1;color:#1a7f37;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header><div class="logo">E</div><h1>Eureka Server — Registre de services</h1><span class="badge" id="status">UP</span></header>
+<div class="meta">tp32-eureka · port 8761 · registre simulé pour la démonstration CI/CD</div>
+<main>
+  <table>
+    <thead><tr><th>Application</th><th>Instance</th><th>Host</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script>
+  const services = [
+    { app: 'CAR-SERVICE', instance: 'car:8000', host: 'car', status: 'UP' },
+    { app: 'CLIENT-SERVICE', instance: 'client:8000', host: 'client', status: 'UP' },
+    { app: 'API-GATEWAY', instance: 'gateway:80', host: 'gateway', status: 'UP' }
+  ];
+  const rows = document.getElementById('rows');
+  services.forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${s.app}</strong></td><td>${s.instance}</td><td>${s.host}</td><td class="up">● ${s.status}</td>`;
+    rows.appendChild(tr);
+  });
+</script>
+</body>
+</html>

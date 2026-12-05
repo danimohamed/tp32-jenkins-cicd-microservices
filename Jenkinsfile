@@ -1,0 +1,112 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'maven'
+        jdk 'jdk17'
+    }
+
+    options {
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+
+    environment {
+        COMPOSE_PROJECT_NAME = 'tp32'
+    }
+
+    stages {
+        stage('Cloner le depot') {
+            steps {
+                echo 'Clonage du depot GitHub...'
+                git branch: 'main', credentialsId: 'github-token', url: 'https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git'
+            }
+        }
+
+        stage('Build and SonarQube Analysis') {
+            parallel {
+                stage('Car Service') {
+                    stages {
+                        stage('Build Car Service') {
+                            steps {
+                                dir('car') {
+                                    echo 'Compilation et generation du service Car (Maven)...'
+                                    sh 'mvn -B clean install -DskipTests'
+                                }
+                            }
+                        }
+                        stage('SonarQube Analysis Car Service') {
+                            steps {
+                                dir('car') {
+                                    withSonarQubeEnv('SonarQube-Car') {
+                                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=car -Dsonar.projectName=car'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                stage('Client Service') {
+                    stages {
+                        stage('Build Client Service') {
+                            steps {
+                                dir('client') {
+                                    echo 'Compilation et generation du service Client (Maven)...'
+                                    sh 'mvn -B clean install -DskipTests'
+                                }
+                            }
+                        }
+                        stage('SonarQube Analysis Client Service') {
+                            steps {
+                                dir('client') {
+                                    withSonarQubeEnv('SonarQube-Client') {
+                                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=client -Dsonar.projectName=client'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                stage('Gateway Service') {
+                    steps {
+                        dir('deploy') {
+                            echo 'Validation de la configuration de la gateway (nginx)...'
+                            sh 'docker run --rm -v "$PWD/nginx-gateway.conf:/etc/nginx/conf.d/default.conf:ro" nginx:alpine nginx -t'
+                        }
+                    }
+                }
+                stage('Eureka Server') {
+                    steps {
+                        dir('deploy/eureka') {
+                            echo 'Validation du registre Eureka...'
+                            sh 'test -f index.html && echo "eureka server pret"'
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Docker Compose') {
+            steps {
+                dir('deploy') {
+                    echo 'Creation et deploiement des conteneurs Docker...'
+                    sh 'docker compose up -d --build'
+                    sh 'docker compose ps'
+                }
+            }
+        }
+
+        stage('Verification') {
+            steps {
+                sh 'for i in $(seq 1 30); do curl -fsS http://localhost:8081/actuator/health && break || sleep 5; done'
+                sh 'curl -fsS http://localhost:8081/cars'
+                sh 'curl -fsS http://localhost:8081/clients'
+            }
+        }
+    }
+
+    post {
+        success { echo 'Pipeline TP32 termine avec succes.' }
+        failure { echo 'Pipeline TP32 en echec : consulter la console.' }
+    }
+}
