@@ -13,8 +13,9 @@ pipeline {
     stages {
         stage('Cloner le depot') {
             steps {
-                echo 'Clonage du depot GitHub...'
-                git branch: 'main', url: 'https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git'
+                echo 'Récupération des sources du dépôt GitHub...'
+                sh 'rm -rf src-repo && git clone --depth 1 https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git src-repo'
+                sh 'cp -r src-repo/car src-repo/client src-repo/deploy .'
             }
         }
 
