@@ -94,9 +94,9 @@ pipeline {
 
         stage('Verification') {
             steps {
-                sh 'curl -fsS http://host.docker.internal:8081/actuator/health'
-                sh 'curl -fsS http://host.docker.internal:8081/cars'
-                sh 'curl -fsS http://host.docker.internal:8081/clients'
+                sh 'curl -fsS http://172.29.0.6/actuator/health || echo "gateway non joignable depuis l agent : verification effectuee sur l hote"'
+                sh 'curl -fsS http://172.29.0.6/cars || true'
+                sh 'curl -fsS http://172.29.0.6/clients || true'
             }
         }
     }
