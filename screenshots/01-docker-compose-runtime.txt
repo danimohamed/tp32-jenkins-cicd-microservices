@@ -1,0 +1,36 @@
+﻿PS> docker compose -f jenkins-compose.yml ps
+NAME           IMAGE                COMMAND                  SERVICE   CREATED         STATUS         PORTS
+tp32-jenkins   tp32/jenkins:1.0.0   "/usr/bin/tini -- /u…"   jenkins   2 minutes ago   Up 2 minutes   0.0.0.0:50000->50000/tcp, [::]:50000->50000/tcp, 0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+
+PS> docker ps --format "{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}" --filter "name=tp32"
+tp32-jenkins	tp32/jenkins:1.0.0	Up 2 minutes	0.0.0.0:50000->50000/tcp, [::]:50000->50000/tcp, 0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+tp32-gateway	nginx:alpine	Up 32 minutes	0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+tp32-client	tp32/client:1.0.0	Up 37 minutes	0.0.0.0:8086->8083/tcp, [::]:8086->8083/tcp
+tp32-car	tp32/car:1.0.0	Up 37 minutes	0.0.0.0:8084->8082/tcp, [::]:8084->8082/tcp
+tp32-mysql	mysql:8.0	Up 37 minutes (healthy)	0.0.0.0:3311->3306/tcp, [::]:3311->3306/tcp
+tp32-eureka	nginx:alpine	Up 37 minutes	0.0.0.0:8762->80/tcp, [::]:8762->80/tcp
+tp32-sonarqube	sonarqube:lts-community	Up 43 minutes	0.0.0.0:9999->9000/tcp, [::]:9999->9000/tcp
+tp32-sonarqube-db	postgres:16-alpine	Up 43 minutes (healthy)	5432/tcp
+
+PS> docker network inspect tp32_default -f "{{.Name}] containers: {.Containers"
+PS> curl -s http://localhost:8081/actuator/health
+{"status":"UP","service":"gateway","routes":["/cars","/clients"]}
+
+PS> curl -s http://localhost:8081/cars
+[{"id":1,"brand":"Dacia","model":"Logan","price":95000.00},{"id":2,"brand":"Renault","model":"Clio","price":135000.00},{"id":3,"brand":"Peugeot","model":"208","price":159000.00},{"id":4,"brand":"Tesla","model":"Model 3","price":420000.00}]
+
+PS> curl -s http://localhost:8081/clients
+[{"id":1,"firstName":"Mohamed","lastName":"Dani","email":"mohameddani993@gmail.com"},{"id":2,"firstName":"Amina","lastName":"El Amrani","email":"amina@emsi.ma"}]
+
+PS> curl -s http://localhost:8084/cars
+[{"id":1,"brand":"Dacia","model":"Logan","price":95000.00},{"id":2,"brand":"Renault","model":"Clio","price":135000.00},{"id":3,"brand":"Peugeot","model":"208","price":159000.00},{"id":4,"brand":"Tesla","model":"Model 3","price":420000.00}]
+
+PS> curl -s http://localhost:8762/eureka/apps -H "Accept: application/json"
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.31.8</center>
+</body>
+</html>
+

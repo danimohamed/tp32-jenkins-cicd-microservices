@@ -1,0 +1,24 @@
+name: tp32jenkins
+
+services:
+  jenkins:
+    build:
+      context: ./.jenkins-init
+    image: tp32/jenkins:1.0.0
+    container_name: tp32-jenkins
+    restart: unless-stopped
+    user: root
+    ports:
+      - "8090:8080"
+      - "50000:50000"
+    environment:
+      - JENKINS_ADMIN_USER=${JENKINS_ADMIN_USER:-mohameddani}
+      - JENKINS_ADMIN_PASSWORD=${JENKINS_ADMIN_PASSWORD:-Gs7!repas2026}
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  jenkins_home:
+    name: atelier-devops_jenkins-data
