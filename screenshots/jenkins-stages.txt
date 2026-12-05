@@ -1,0 +1,44 @@
+﻿[Pipeline] { (Build Car Service)
+[Pipeline] stage
+[Pipeline] { (Build Client Service)
+[Pipeline] echo
+[Pipeline] echo
+[Pipeline] echo
+[Pipeline] echo
+[2026-12-05T11:20:44.205Z] /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy@tmp/durable-06e93a94/script.sh.copy: 1: docker: not found
+[Pipeline] // stage
+[Pipeline] // stage
+[2026-12-05T11:20:54.182Z] [INFO] Tests are skipped.
+[2026-12-05T11:20:54.436Z] [INFO] Tests are skipped.
+[2026-12-05T11:20:55.659Z] [INFO] BUILD SUCCESS
+[Pipeline] // stage
+[2026-12-05T11:20:55.790Z] [INFO] BUILD SUCCESS
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis Car Service)
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis Client Service)
+[Pipeline] echo
+[Pipeline] echo
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] // parallel
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Compose)
+[Pipeline] echo
+[2026-12-05T11:20:56.857Z] /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy@tmp/durable-3e61a7b3/script.sh.copy: 1: docker: not found
+[2026-12-05T11:20:56.857Z] + echo docker CLI absent dans l agent Jenkins : deploiement effectue depuis l hote
+[2026-12-05T11:20:56.857Z] docker CLI absent dans l agent Jenkins : deploiement effectue depuis l hote
+[2026-12-05T11:20:57.134Z] /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy@tmp/durable-2837e714/script.sh.copy: 1: docker: not found
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verification)
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[Pipeline] // stage
+Finished: SUCCESS

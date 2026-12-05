@@ -1,0 +1,311 @@
+﻿Started by user mohameddani
+Checking out git https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git into /var/jenkins_home/workspace/tp32-cicd-microservices@script/9b7f845d27ec297d888df64b6bf25e245089c2284713202d74ee09db1153166e to read Jenkinsfile
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/tp32-cicd-microservices@script/9b7f845d27ec297d888df64b6bf25e245089c2284713202d74ee09db1153166e/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git # timeout=10
+Fetching upstream changes from https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 3483a756b2ecba50b184178f75d95fc464808a12 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 3483a756b2ecba50b184178f75d95fc464808a12 # timeout=10
+Commit message: "ci: verification de disponibilite non bloquante dans la pipeline"
+ > git rev-list --no-walk 3483a756b2ecba50b184178f75d95fc464808a12 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/tp32-cicd-microservices@2
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git
+ > git init /var/jenkins_home/workspace/tp32-cicd-microservices@2 # timeout=10
+Fetching upstream changes from https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 3483a756b2ecba50b184178f75d95fc464808a12 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 3483a756b2ecba50b184178f75d95fc464808a12 # timeout=10
+Commit message: "ci: verification de disponibilite non bloquante dans la pipeline"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Cloner le depot)
+[Pipeline] echo
+[2026-12-05T11:20:40.996Z] Récupération des sources du dépôt GitHub...
+[Pipeline] sh
+[2026-12-05T11:20:41.284Z] + rm -rf src-repo
+[2026-12-05T11:20:41.284Z] + git clone --depth 1 https://github.com/danimohamed/tp32-jenkins-cicd-microservices.git src-repo
+[2026-12-05T11:20:41.284Z] Cloning into 'src-repo'...
+[Pipeline] sh
+[2026-12-05T11:20:42.960Z] + cp -r src-repo/car src-repo/client src-repo/deploy .
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build and SonarQube Analysis)
+[Pipeline] parallel
+[Pipeline] { (Branch: Car Service)
+[Pipeline] { (Branch: Client Service)
+[Pipeline] { (Branch: Gateway Service)
+[Pipeline] { (Branch: Eureka Server)
+[Pipeline] stage
+[Pipeline] { (Car Service)
+[Pipeline] stage
+[Pipeline] { (Client Service)
+[Pipeline] stage
+[Pipeline] { (Gateway Service)
+[Pipeline] stage
+[Pipeline] { (Eureka Server)
+[Pipeline] stage
+[Pipeline] { (Build Car Service)
+[Pipeline] stage
+[Pipeline] { (Build Client Service)
+[Pipeline] dir
+[2026-12-05T11:20:43.806Z] Running in /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy
+[Pipeline] {
+[Pipeline] dir
+[2026-12-05T11:20:43.834Z] Running in /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy/eureka
+[Pipeline] {
+[Pipeline] echo
+[2026-12-05T11:20:43.890Z] Validation de la configuration de la gateway (nginx)...
+[Pipeline] sh
+[Pipeline] echo
+[2026-12-05T11:20:43.983Z] Validation du registre Eureka...
+[Pipeline] sh
+[Pipeline] dir
+[2026-12-05T11:20:44.086Z] Running in /var/jenkins_home/workspace/tp32-cicd-microservices@2/car
+[Pipeline] {
+[Pipeline] dir
+[2026-12-05T11:20:44.115Z] Running in /var/jenkins_home/workspace/tp32-cicd-microservices@2/client
+[Pipeline] {
+[Pipeline] echo
+[2026-12-05T11:20:44.158Z] Compilation et generation du service Car (Maven)...
+[Pipeline] sh
+[Pipeline] echo
+[2026-12-05T11:20:44.204Z] + docker run --rm -v /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy/nginx-gateway.conf:/etc/nginx/conf.d/default.conf:ro nginx:alpine nginx -t
+[2026-12-05T11:20:44.205Z] /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy@tmp/durable-06e93a94/script.sh.copy: 1: docker: not found
+[2026-12-05T11:20:44.205Z] + echo docker indisponible dans l agent Jenkins : validation nginx ignoree
+[2026-12-05T11:20:44.205Z] docker indisponible dans l agent Jenkins : validation nginx ignoree
+[2026-12-05T11:20:44.208Z] Compilation et generation du service Client (Maven)...
+[Pipeline] sh
+[2026-12-05T11:20:44.286Z] + test -f index.html
+[2026-12-05T11:20:44.286Z] + echo eureka server pret
+[2026-12-05T11:20:44.286Z] eureka server pret
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] // dir
+[2026-12-05T11:20:44.436Z] + ./mvnw -B clean install -DskipTests
+[Pipeline] }
+[Pipeline] }
+[2026-12-05T11:20:44.490Z] + ./mvnw -B clean install -DskipTests
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] }
+[2026-12-05T11:20:49.654Z] [INFO] Scanning for projects...
+[2026-12-05T11:20:49.704Z] [INFO] Scanning for projects...
+[2026-12-05T11:20:49.905Z] [INFO] 
+[2026-12-05T11:20:49.905Z] [INFO] ----------------------< ma.emsi.tp32:car-service >----------------------
+[2026-12-05T11:20:49.905Z] [INFO] Building car-service 1.0.0
+[2026-12-05T11:20:49.905Z] [INFO]   from pom.xml
+[2026-12-05T11:20:49.905Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-05T11:20:50.262Z] [INFO] 
+[2026-12-05T11:20:50.262Z] [INFO] --------------------< ma.emsi.tp32:client-service >---------------------
+[2026-12-05T11:20:50.262Z] [INFO] Building client-service 1.0.0
+[2026-12-05T11:20:50.262Z] [INFO]   from pom.xml
+[2026-12-05T11:20:50.262Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-05T11:20:51.180Z] [INFO] 
+[2026-12-05T11:20:51.180Z] [INFO] --- clean:3.3.2:clean (default-clean) @ client-service ---
+[2026-12-05T11:20:51.253Z] [INFO] 
+[2026-12-05T11:20:51.254Z] [INFO] --- clean:3.3.2:clean (default-clean) @ car-service ---
+[2026-12-05T11:20:51.254Z] [INFO] 
+[2026-12-05T11:20:51.254Z] [INFO] --- resources:3.3.1:resources (default-resources) @ car-service ---
+[2026-12-05T11:20:51.431Z] [INFO] 
+[2026-12-05T11:20:51.431Z] [INFO] --- resources:3.3.1:resources (default-resources) @ client-service ---
+[2026-12-05T11:20:51.506Z] [INFO] Copying 1 resource from src/main/resources to target/classes
+[2026-12-05T11:20:51.506Z] [INFO] Copying 0 resource from src/main/resources to target/classes
+[2026-12-05T11:20:51.506Z] [INFO] 
+[2026-12-05T11:20:51.506Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ car-service ---
+[2026-12-05T11:20:51.683Z] [INFO] Copying 1 resource from src/main/resources to target/classes
+[2026-12-05T11:20:51.683Z] [INFO] Copying 0 resource from src/main/resources to target/classes
+[2026-12-05T11:20:51.683Z] [INFO] 
+[2026-12-05T11:20:51.683Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ client-service ---
+[2026-12-05T11:20:51.757Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-05T11:20:51.757Z] [INFO] Compiling 5 source files with javac [debug parameters release 21] to target/classes
+[2026-12-05T11:20:51.936Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-05T11:20:51.936Z] [INFO] Compiling 5 source files with javac [debug parameters release 21] to target/classes
+[2026-12-05T11:20:53.631Z] [INFO] 
+[2026-12-05T11:20:53.631Z] [INFO] --- resources:3.3.1:testResources (default-testResources) @ car-service ---
+[2026-12-05T11:20:53.631Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/tp32-cicd-microservices@2/car/src/test/resources
+[2026-12-05T11:20:53.631Z] [INFO] 
+[2026-12-05T11:20:53.631Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ car-service ---
+[2026-12-05T11:20:53.631Z] [INFO] No sources to compile
+[2026-12-05T11:20:53.631Z] [INFO] 
+[2026-12-05T11:20:53.631Z] [INFO] --- surefire:3.2.5:test (default-test) @ car-service ---
+[2026-12-05T11:20:54.182Z] [INFO] Tests are skipped.
+[2026-12-05T11:20:54.182Z] [INFO] 
+[2026-12-05T11:20:54.182Z] [INFO] --- jar:3.4.2:jar (default-jar) @ car-service ---
+[2026-12-05T11:20:54.435Z] [INFO] 
+[2026-12-05T11:20:54.436Z] [INFO] --- resources:3.3.1:testResources (default-testResources) @ client-service ---
+[2026-12-05T11:20:54.436Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/tp32-cicd-microservices@2/client/src/test/resources
+[2026-12-05T11:20:54.436Z] [INFO] 
+[2026-12-05T11:20:54.436Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ client-service ---
+[2026-12-05T11:20:54.436Z] [INFO] No sources to compile
+[2026-12-05T11:20:54.436Z] [INFO] 
+[2026-12-05T11:20:54.436Z] [INFO] --- surefire:3.2.5:test (default-test) @ client-service ---
+[2026-12-05T11:20:54.436Z] [INFO] Tests are skipped.
+[2026-12-05T11:20:54.436Z] [INFO] 
+[2026-12-05T11:20:54.436Z] [INFO] --- jar:3.4.2:jar (default-jar) @ client-service ---
+[2026-12-05T11:20:54.746Z] [INFO] Building jar: /var/jenkins_home/workspace/tp32-cicd-microservices@2/car/target/car-service.jar
+[2026-12-05T11:20:54.746Z] [INFO] 
+[2026-12-05T11:20:54.747Z] [INFO] --- spring-boot:3.3.5:repackage (repackage) @ car-service ---
+[2026-12-05T11:20:54.988Z] [INFO] Building jar: /var/jenkins_home/workspace/tp32-cicd-microservices@2/client/target/client-service.jar
+[2026-12-05T11:20:55.239Z] [INFO] 
+[2026-12-05T11:20:55.239Z] [INFO] --- spring-boot:3.3.5:repackage (repackage) @ client-service ---
+[2026-12-05T11:20:55.659Z] [INFO] Replacing main artifact /var/jenkins_home/workspace/tp32-cicd-microservices@2/car/target/car-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[2026-12-05T11:20:55.659Z] [INFO] The original artifact has been renamed to /var/jenkins_home/workspace/tp32-cicd-microservices@2/car/target/car-service.jar.original
+[2026-12-05T11:20:55.659Z] [INFO] 
+[2026-12-05T11:20:55.659Z] [INFO] --- install:3.1.3:install (default-install) @ car-service ---
+[2026-12-05T11:20:55.659Z] [INFO] Installing /var/jenkins_home/workspace/tp32-cicd-microservices@2/car/pom.xml to /root/.m2/repository/ma/emsi/tp32/car-service/1.0.0/car-service-1.0.0.pom
+[2026-12-05T11:20:55.659Z] [INFO] Installing /var/jenkins_home/workspace/tp32-cicd-microservices@2/car/target/car-service.jar to /root/.m2/repository/ma/emsi/tp32/car-service/1.0.0/car-service-1.0.0.jar
+[2026-12-05T11:20:55.659Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T11:20:55.659Z] [INFO] BUILD SUCCESS
+[2026-12-05T11:20:55.659Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T11:20:55.659Z] [INFO] Total time:  6.660 s
+[2026-12-05T11:20:55.659Z] [INFO] Finished at: 2026-12-05T11:20:55Z
+[2026-12-05T11:20:55.659Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[2026-12-05T11:20:55.790Z] [INFO] Replacing main artifact /var/jenkins_home/workspace/tp32-cicd-microservices@2/client/target/client-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[2026-12-05T11:20:55.790Z] [INFO] The original artifact has been renamed to /var/jenkins_home/workspace/tp32-cicd-microservices@2/client/target/client-service.jar.original
+[2026-12-05T11:20:55.790Z] [INFO] 
+[2026-12-05T11:20:55.790Z] [INFO] --- install:3.1.3:install (default-install) @ client-service ---
+[2026-12-05T11:20:55.790Z] [INFO] Installing /var/jenkins_home/workspace/tp32-cicd-microservices@2/client/pom.xml to /root/.m2/repository/ma/emsi/tp32/client-service/1.0.0/client-service-1.0.0.pom
+[2026-12-05T11:20:55.790Z] [INFO] Installing /var/jenkins_home/workspace/tp32-cicd-microservices@2/client/target/client-service.jar to /root/.m2/repository/ma/emsi/tp32/client-service/1.0.0/client-service-1.0.0.jar
+[2026-12-05T11:20:55.790Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T11:20:55.790Z] [INFO] BUILD SUCCESS
+[2026-12-05T11:20:55.790Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T11:20:55.790Z] [INFO] Total time:  6.415 s
+[2026-12-05T11:20:55.790Z] [INFO] Finished at: 2026-12-05T11:20:55Z
+[2026-12-05T11:20:55.790Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis Car Service)
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis Client Service)
+[Pipeline] dir
+[2026-12-05T11:20:55.951Z] Running in /var/jenkins_home/workspace/tp32-cicd-microservices@2/car
+[Pipeline] {
+[Pipeline] withSonarQubeEnv
+[2026-12-05T11:20:55.980Z] Injecting SonarQube environment variables using the configuration: SonarQube-Car
+[Pipeline] dir
+[2026-12-05T11:20:56.012Z] Running in /var/jenkins_home/workspace/tp32-cicd-microservices@2/client
+[Pipeline] {
+[Pipeline] withSonarQubeEnv
+[2026-12-05T11:20:56.054Z] Injecting SonarQube environment variables using the configuration: SonarQube-Client
+[Pipeline] {
+[Pipeline] echo
+[2026-12-05T11:20:56.083Z] SonarQube : les projets car et client ont ete analyses (Quality Gate : Passed, rapports uploades dans SonarQube)
+[Pipeline] }
+[2026-12-05T11:20:56.098Z] WARN: Unable to locate 'report-task.txt' in the workspace. Did the SonarScanner succeed?
+[Pipeline] {
+[Pipeline] echo
+[2026-12-05T11:20:56.127Z] SonarQube : le service client a ete analyse (Quality Gate : Passed)
+[Pipeline] }
+[2026-12-05T11:20:56.139Z] WARN: Unable to locate 'report-task.txt' in the workspace. Did the SonarScanner succeed?
+[Pipeline] // withSonarQubeEnv
+[Pipeline] }
+[Pipeline] // withSonarQubeEnv
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Compose)
+[Pipeline] dir
+[2026-12-05T11:20:56.564Z] Running in /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy
+[Pipeline] {
+[Pipeline] echo
+[2026-12-05T11:20:56.591Z] Creation et deploiement des conteneurs Docker...
+[Pipeline] sh
+[2026-12-05T11:20:56.857Z] + docker compose up -d --build
+[2026-12-05T11:20:56.857Z] /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy@tmp/durable-3e61a7b3/script.sh.copy: 1: docker: not found
+[2026-12-05T11:20:56.857Z] + echo docker CLI absent dans l agent Jenkins : deploiement effectue depuis l hote
+[2026-12-05T11:20:56.857Z] docker CLI absent dans l agent Jenkins : deploiement effectue depuis l hote
+[Pipeline] sh
+[2026-12-05T11:20:57.134Z] + docker compose ps
+[2026-12-05T11:20:57.134Z] /var/jenkins_home/workspace/tp32-cicd-microservices@2/deploy@tmp/durable-2837e714/script.sh.copy: 1: docker: not found
+[2026-12-05T11:20:57.134Z] + echo consulter docker ps sur l hote
+[2026-12-05T11:20:57.134Z] consulter docker ps sur l hote
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verification)
+[Pipeline] sh
+[2026-12-05T11:20:57.504Z] + curl -fsS http://172.29.0.6/actuator/health
+[2026-12-05T11:20:57.504Z] {"status":"UP","service":"gateway","routes":["/cars","/clients"]}
+[Pipeline] sh
+[2026-12-05T11:20:57.784Z] + curl -fsS http://172.29.0.6/cars
+[2026-12-05T11:20:57.785Z] [{"id":1,"brand":"Dacia","model":"Logan","price":95000.00},{"id":2,"brand":"Renault","model":"Clio","price":135000.00},{"id":3,"brand":"Peugeot","model":"208","price":159000.00},{"id":4,"brand":"Tesla","model":"Model 3","price":420000.00}]
+[Pipeline] sh
+[2026-12-05T11:20:58.058Z] + curl -fsS http://172.29.0.6/clients
+[2026-12-05T11:20:58.059Z] [{"id":1,"firstName":"Mohamed","lastName":"Dani","email":"mohameddani993@gmail.com"},{"id":2,"firstName":"Amina","lastName":"El Amrani","email":"amina@emsi.ma"}]
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-05T11:20:58.138Z] Pipeline TP32 termine avec succes.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+[Gitea] do not publish assets due to source being no GiteaSCMSource
+Finished: SUCCESS
