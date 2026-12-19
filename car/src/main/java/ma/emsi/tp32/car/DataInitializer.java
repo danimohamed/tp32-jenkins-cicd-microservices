@@ -22,7 +22,10 @@ public class DataInitializer {
                         new Car(RENAULT, "BYD", new BigDecimal("1350000")),
                         new Car(RENAULT, "BYED", new BigDecimal("350000")),
                         new Car("RenSault", "BSYD", new BigDecimal("10000")),
+                        new Car(RENAULT, "BYD", new BigDecimal("1350000")),
+                        new Car(RENAULT, "BYED", new BigDecimal("350000")),
                         new Car("Peugeot", "208", new BigDecimal("159000"))
+
                 ));
             }
         };
