@@ -96,3 +96,8 @@ docker compose -f deploy/docker-compose.yml ps
 docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
 curl http://localhost:8081/actuator/health
 ```
+
+
+## Déclenchement automatique
+
+Le job Jenkins 	p32-cicd-microservices est configuré avec **Poll SCM** (* * * * *) : à chaque git push sur main, Jenkins détecte le nouveau commit et lance automatiquement le pipeline.
