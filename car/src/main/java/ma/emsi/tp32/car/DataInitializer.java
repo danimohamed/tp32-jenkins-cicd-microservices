@@ -18,6 +18,7 @@ public class DataInitializer {
                         new Car("Dacia", "Logan", new BigDecimal("95000")),
                         new Car("Renault", "Clio", new BigDecimal("135000")),
                         new Car("Renault", "BYD", new BigDecimal("1350000")),
+                        new Car("Renault", "BYED", new BigDecimal("350000")),
                         new Car("Peugeot", "208", new BigDecimal("159000"))
                 ));
             }
