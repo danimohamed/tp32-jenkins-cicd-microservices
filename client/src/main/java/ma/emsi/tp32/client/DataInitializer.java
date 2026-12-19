@@ -15,6 +15,7 @@ public class DataInitializer {
             if (repository.count() == 0) {
                 repository.saveAll(List.of(
                         new Client("Mohamed", "Dani", "mohameddani993@gmail.com"),
+                        new Client("Jamal", "isl", "mohameddani993@gmail.com"),
                         new Client("Amina", "El Amrani", "amina@emsi.ma")
                 ));
             }
