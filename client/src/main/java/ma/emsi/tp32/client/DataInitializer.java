@@ -17,6 +17,7 @@ public class DataInitializer {
                         new Client("Mohamed", "Dani", "mohameddani993@gmail.com"),
                         new Client("Jamal", "isl", "mohameddani993@gmail.com"),
                         new Client("Jdamal", "idsl", "mohameddandi993@gmail.com"),
+                        new Client("Jdamal", "idssl", "mohameddasndi993@gmail.com"),
                         new Client("Amina", "El Amrani", "amina@emsi.ma")
                 ));
             }
