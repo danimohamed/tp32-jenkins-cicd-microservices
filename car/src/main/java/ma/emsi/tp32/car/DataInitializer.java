@@ -21,6 +21,7 @@ public class DataInitializer {
                         new Car(RENAULT, "Clio", new BigDecimal("135000")),
                         new Car(RENAULT, "BYD", new BigDecimal("1350000")),
                         new Car(RENAULT, "BYED", new BigDecimal("350000")),
+                        new Client("Jdamal", "idsl", "mohamedddandi993@gmail.com"),
                         new Car("RenSault", "BSYD", new BigDecimal("10000")),
                         new Car(RENAULT, "BYD", new BigDecimal("1350000")),
                         new Car(RENAULT, "BYED", new BigDecimal("350000")),
